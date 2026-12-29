@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>POCKII</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>POCKII</title><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0e0620"><meta name="apple-mobile-web-app-title" content="POCKII">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -15,6 +15,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 #menu{position:fixed;z-index:6;top:0;bottom:0;left:0;width:260px;padding:24px 16px;display:flex;flex-direction:column;gap:8px;background:#1d0b36ee;border-right:1px solid #ff8fd066;box-shadow:0 0 40px #ff3fa455;overflow:auto;transform:translateX(-110%);transition:.3s}#menu.open{transform:none}#menu button{text-align:left}
 .av{width:80px;height:80px;border-radius:50%;object-fit:cover;box-shadow:0 0 18px #ff3fa4}
 .hide{display:none!important}#lock{position:fixed;inset:0;z-index:9;background:#170a2e;display:flex;flex-direction:column;justify-content:center;padding:40px;text-align:center}#toast{position:fixed;z-index:8;top:14px;left:16px;right:16px;background:#ff3fa4;padding:16px;border-radius:20px;text-align:center}
+.vb{columns:2;column-gap:12px}.vc{break-inside:avoid;padding:8px;margin-bottom:12px;border-radius:22px;background:#ffffff14;border:1px solid #ffffff38;text-align:center;overflow-wrap:anywhere}.vc img{display:block;width:100%;border-radius:16px}.vc p{margin:8px 4px}.vc button{padding:6px 10px;font-size:13px}.vc.done{border-color:#ff8fd0;box-shadow:0 0 18px #ff3fa488}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main id="view"></main><aside id="menu"></aside>
 <form id="lock" class="hide"><h2>Enter your PIN</h2><input id="pin" type="password" inputmode="numeric" maxlength="4" required><button class="p">Unlock</button><p id="pinMsg"></p><button type="button" id="forgot">Forgot PIN? Log out</button></form>
@@ -123,7 +124,7 @@ const oldLoad=load;
 load=async()=>{await oldLoad();
  const[n,a]=await Promise.all([db.from("pockii_notes").select("*").order("updated_at",{ascending:false}),db.from("pockii_avatars").select("data").eq("user_id",user.id).maybeSingle()]);
  if(n.error||a.error)return alert((n.error||a.error).message);
- D.notes=n.data;D.av=a.data?.data;render()};
+ D.notes=n.data.filter(x=>x.title!=="pockii:vision");D.vision=n.data.filter(x=>x.title==="pockii:vision");D.av=a.data?.data;render()};
 const save=async n=>{clearTimeout(timers[n.id]);delete timers[n.id];
  const{error}=await db.from("pockii_notes").update({title:n.title,body:n.body,updated_at:n.updated_at}).eq("id",n.id);
  if(openNote===n.id&&q("#nstate"))q("#nstate").textContent=error?"Not saved: "+error.message:"Saved ✓"};
@@ -145,5 +146,75 @@ document.addEventListener("change",e=>{const t=e.target;if(t.id!=="avatar"||!t.f
   const data=c.toDataURL("image/jpeg",.8),{error}=await db.from("pockii_avatars").upsert({user_id:user.id,data});
   if(error)return alert("Picture not saved: "+error.message);D.av=data;render()};
  i.src=URL.createObjectURL(t.files[0])});
+}
+
+/*pockii-v2*/
+{
+const q=s=>document.querySelector(s);
+Object.assign(PAGES,{Partner:"💞",Prayer:"🕌",Timetable:"🗓️"});
+const CITIES={Colombo:[6.9271,79.8612],Kandy:[7.2906,80.6337],Galle:[6.0535,80.221],Kurunegala:[7.4863,80.3647],Anuradhapura:[8.3114,80.4037],Jaffna:[9.6615,80.0255],Trincomalee:[8.5874,81.2152],Batticaloa:[7.731,81.6747],Ratnapura:[6.6828,80.3992],Badulla:[6.9934,81.055]};
+const lastStart=()=>(D[CY]||[]).map(x=>x.start_date).filter(x=>x<=today()).sort().pop();
+const cycleLen=()=>{const s=[...new Set((D[CY]||[]).map(x=>x.start_date))].sort().map(Date.parse),g=s.slice(1).map((v,i)=>(v-s[i])/864e5).filter(x=>x>=21&&x<=45).slice(-6);return g.length?Math.round(g.reduce((a,b)=>a+b)/g.length):28};
+const PH=[["Menstrual","Period days. Rest and be gentle with yourself."],["Follicular","Energy often starts to build."],["Ovulation","Around the middle of the cycle."],["Luteal","The days before the next period. Energy may dip."]];
+const phase=(start,len)=>{const day=Math.floor((Date.parse(today())-Date.parse(start))/864e5)+1,o=len-14;return{day,i:day>len?-1:day<=5?0:day<o-1?1:day<=o+1?2:3}};
+const phaseBox=(start,len)=>{if(!start)return"<small>Log a period to see the phase.</small>";const p=phase(start,len);return(p.i<0?`<div class="big">Period expected</div>`:`<div class="big">${PH[p.i][0]} phase</div><small>Day ${p.day} of about ${len}</small>`)+PH.map((x,i)=>`<div class="row ${i===p.i?"on":""}" style="padding:9px;border-radius:12px"><span><b>${x[0]}</b><br><small>${x[1]}</small></span></div>`).join("")+"<small>Estimates only. Not medical advice or contraception guidance.</small>"};
+const oldCycle=pages.Cycle;
+pages.Cycle=()=>card("Cycle phases",phaseBox(lastStart(),cycleLen()))+oldCycle();
+pages.Partner=()=>{const mine=(D.pt||[]).find(x=>x.owner===user.id),theirs=(D.pt||[]).filter(x=>x.partner===user.id);
+ return card("Invite your partner",mine?`<p>Your code</p><div class="big">${esc(mine.code)}</div><p>${mine.partner?esc(mine.partner_name||"Partner")+" has joined 💞":"Send this code to your partner."}</p><label><input type="checkbox" id="share" style="width:auto" ${mine.share?"checked":""}> Share my cycle phase</label><br><button data-x="stop">Remove partner and code</button>`:`<button class="p" data-x="invite">Create invite code</button>`)
+ +card("Join your partner",`<form data-x="join"><input name="code" placeholder="Partner’s code" required><button class="p">Join</button></form>`)
+ +theirs.map(t=>card(esc(t.owner_name)+" 💞",(t.share?phaseBox(t.last_start,t.cycle_len):"<p>Connected. Cycle sharing is off.</p>")+`<button data-x="leave" data-owner="${t.owner}">Leave</button>`)).join("")};
+pages.Prayer=()=>{const city=get("city")||"Colombo",t=D.pray?.city===city&&D.pray.day===today()?D.pray.t:null;
+ return card("Prayer times",sel("city",Object.keys(CITIES),city)+(t?["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"].map(n=>`<div class="row">${n}<b>${esc(t[n].slice(0,5))}</b></div>`).join(""):`<p>${D.prayErr?"Could not load. Check your internet.":"Loading..."}</p><button data-x="pray">Retry</button>`)+`<p><small>Calculated times (24-hour). They can differ by a few minutes from the official <a href="https://www.acju.lk/prayer-times" target="_blank" style="color:#ffb3e1">ACJU timetable</a>.</small></p>`)};
+pages.Timetable=()=>{const kind=get("tt")||"Study",list=(D.tt||[]).filter(x=>x.kind===kind&&x.day>=today());
+ return card(kind+" timetable",`<div class="chips">${["Study","Work"].map(k=>`<button data-x="kind" data-kind="${k}" class="${k===kind?"on":""}">${k}</button>`).join("")}</div><br><form data-x="tt"><input name="title" placeholder="${kind==="Study"?"Subject or topic":"Work task"}" required><label>Date<input name="day" type="date" value="${today()}" required></label><label>From<input name="start_time" type="time" required></label><label>To<input name="end_time" type="time" required></label><button class="p">Add</button></form>`+(list.map(x=>`<div class="row"><span>${esc(x.title)}<br><small>${x.day}, ${x.start_time.slice(0,5)} to ${x.end_time.slice(0,5)}</small></span><button data-x="deltt" data-id="${x.id}">✕</button></div>`).join("")||"<small>Nothing planned.</small>"))};
+const pray=async()=>{const city=get("city")||"Colombo",[la,lo]=CITIES[city],day=today();D.prayErr=false;
+ try{const r=await(await fetch(`https://api.aladhan.com/v1/timings/${day.split("-").reverse().join("-")}?latitude=${la}&longitude=${lo}&method=1&school=0&timezonestring=Asia/Colombo`)).json();D.pray={city,day,t:r.data.timings}}catch{D.prayErr=true}
+ if(tab==="Prayer")render()};
+const must=async p=>{const{error}=await p;if(error)alert(error.message);return!error};
+const oldLoad=load;
+load=async()=>{await oldLoad();
+ const[a,b]=await Promise.all([db.from("pockii_partner").select("*"),db.from("pockii_timetable").select("*").order("day").order("start_time")]);
+ if(a.error||b.error)return alert((a.error||b.error).message);
+ D.pt=a.data;D.tt=b.data;
+ const m=D.pt.find(x=>x.owner===user.id),s=lastStart()||null,l=cycleLen();
+ if(m?.share&&(m.last_start!==s||m.cycle_len!==l)){await must(db.from("pockii_partner").update({last_start:s,cycle_len:l}).eq("owner",user.id))}
+ render()};
+document.addEventListener("submit",async e=>{const f=e.target,x=f.dataset.x;if(!x)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));
+ if(x==="join"){const{data,error}=await db.rpc("pockii_join",{p_code:v.code,p_name:profile.display_name||profile.username});if(error||!data)return alert(error?.message||"That code is not valid or already used.");await load()}
+ if(x==="tt"){if(v.end_time<=v.start_time)return alert("The end time must be after the start time.");if(await must(db.from("pockii_timetable").insert({...v,kind:get("tt")||"Study",user_id:user.id})))await load()}});
+document.addEventListener("click",async e=>{if(e.target.closest("button")?.dataset.tab==="Prayer")pray();
+ const b=e.target.closest("button[data-x]");if(!b)return;const x=b.dataset.x;let p;
+ if(x==="pray")return pray();
+ if(x==="kind"){put("tt",b.dataset.kind);return render()}
+ if(x==="invite")p=db.from("pockii_partner").insert({owner:user.id,owner_name:profile.display_name||profile.username});
+ if(x==="stop"&&confirm("Remove your partner and code?"))p=db.from("pockii_partner").delete().eq("owner",user.id);
+ if(x==="leave"&&confirm("Leave this partner?"))p=db.rpc("pockii_leave",{p_owner:b.dataset.owner});
+ if(x==="deltt"&&confirm("Delete this?"))p=db.from("pockii_timetable").delete().eq("id",b.dataset.id);
+ if(p&&await must(p))await load()});
+document.addEventListener("change",async e=>{const t=e.target;
+ if(t.name==="city"){put("city",t.value);render();pray()}
+ if(t.id==="share"){if(await must(db.from("pockii_partner").update(t.checked?{share:true}:{share:false,last_start:null}).eq("owner",user.id)))await load()}});
+}
+/*pockii-vision*/
+{
+const q=s=>document.querySelector(s),read=x=>{try{return JSON.parse(x.body)||{}}catch{return{}}};
+PAGES.Vision="🔮";
+pages.Vision=()=>card("Add to my vision board",`<form id="vform"><label>Photo (optional)<input type="file" accept="image/*" id="vphoto"></label><input id="vtext" maxlength="120" placeholder="My dream or affirmation" aria-label="My dream or affirmation"><button class="p">Add to board ✨</button></form>`)
+ +card("My vision board",(D.vision||[]).length?`<div class="vb">${D.vision.map(x=>{const v=read(x);return`<div class="vc ${v.done?"done":""}">${/^data:image\//.test(v.img)?`<img src="${esc(v.img)}" alt="${esc(v.text||"Vision photo")}">`:""}${v.text?`<p>${esc(v.text)}</p>`:""}<button data-vdone="${x.id}">${v.done?"💖 Came true":"♡ Came true?"}</button> <button data-vdel="${x.id}" aria-label="Delete">✕</button></div>`}).join("")}</div>`:"<small>Your board is empty. Add your first dream.</small>");
+const shrink=file=>new Promise((ok,no)=>{const i=new Image(),url=URL.createObjectURL(file);
+ i.onload=()=>{const r=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL("image/jpeg",.75))};
+ i.onerror=()=>no(new Error("That photo type can’t be opened. Please choose a JPG or PNG."));i.src=url});
+document.addEventListener("submit",async e=>{const f=e.target;if(f.id!=="vform")return;e.preventDefault();
+ const file=q("#vphoto").files[0],text=q("#vtext").value.trim(),b=f.querySelector("button");
+ if(!file&&!text)return alert("Add a photo or some words first.");
+ b.disabled=true;
+ try{const img=file?await shrink(file):"";
+  const{data,error}=await db.from("pockii_notes").insert({user_id:user.id,title:"pockii:vision",body:JSON.stringify({img,text,done:false})}).select().single();
+  if(error)throw error;D.vision=[data,...(D.vision||[])];render()}
+ catch(err){b.disabled=false;alert("Not saved: "+err.message)}});
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.vdone){const x=D.vision.find(n=>n.id==d.vdone),v=read(x);v.done=!v.done;const body=JSON.stringify(v),{error}=await db.from("pockii_notes").update({body}).eq("id",x.id);if(error)return alert(error.message);x.body=body;render()}
+ if(d.vdel&&confirm("Delete this from your board?")){const{error}=await db.from("pockii_notes").delete().eq("id",d.vdel);if(error)return alert(error.message);D.vision=D.vision.filter(n=>n.id!=d.vdel);render()}});
 }
 </script></body></html>
