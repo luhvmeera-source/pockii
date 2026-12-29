@@ -701,6 +701,24 @@ db.auth.onAuthStateChange((_event,session)=>{
   else{state.user=null;showAuth();}
 });
 refresh();
+<!-- Paste into your user app, just before </body> -->
+<script>
+async function showExtras(){
+  if(!state.user)return;
+  let box=$("extras");
+  if(!box){box=document.createElement("div");box.id="extras";box.className="list";$("homePage").prepend(box);
+    const b=document.createElement("button");b.className="btn";b.textContent="＋ Add savings";$("moneyPage").prepend(b);
+    b.onclick=async()=>{const amount=Number(prompt("How much did you save?"));if(!(amount>0))return;
+      const {error}=await db.from("pockii_savings").insert({user_id:state.user.id,amount,currency:state.profile?.currency||"LKR"});
+      alert(error?error.message:"Saved! ✨")}}
+  const d=new Date(),today=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const [a,i]=await Promise.all([
+    db.from("pockii_announcements").select("title,body").eq("is_active",true).order("created_at",{ascending:false}).limit(3),
+    db.from("pockii_interactions").select("message").eq("is_active",true).eq("show_on",today)]);
+  box.innerHTML=[...(i.data||[]).map(x=>`<div class="list-item">🌸 ${esc(x.message)}</div>`),
+    ...(a.data||[]).map(x=>`<div class="list-item"><div><strong>${esc(x.title)}</strong>${esc(x.body)}</div></div>`)].join("");
+}
+db.auth.onAuthStateChange((_e,s)=>{if(s)setTimeout(showExtras,800)});
 </script>
 </body>
 </html>
