@@ -6,39 +6,94 @@
 <title>POCKII</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--lilac:#E8DDFB;--pink:#FFDCE9;--pearl:#F8F4FF;--violet:#CDB8F5;--candy:#F4BFD8;--white:#fff;--ink:#35254F;--muted:#6B5C85}
+:root{--rose:#D6336C;--rose2:#F06A9B;--blush:#FFE3EE;--lilac:#EBE0FF;--violet:#CDB8F5;--candy:#F4BFD8;--ink:#3A1F42;--muted:#76587C}
 *{box-sizing:border-box;margin:0}
-body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(60% 40% at 90% 0,var(--pink),transparent),radial-gradient(70% 50% at 0 40%,var(--lilac),transparent),var(--pearl);background-attachment:fixed}
-h1,h2{font-family:Fraunces,serif;font-weight:500}
-#app{max-width:960px;margin:auto;padding:24px 18px 120px}
-.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(18px);border:1px solid #fff;border-radius:26px;box-shadow:0 14px 36px rgba(126,95,180,.14),inset 0 1px 0 #fff;padding:20px}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(70% 45% at 100% 0,#FFC4DA,transparent),radial-gradient(70% 50% at 0 45%,var(--lilac),transparent),radial-gradient(60% 40% at 80% 100%,#FFD9C7,transparent),#FFF5F9;background-attachment:fixed}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:500}
+h3{font-size:18px}
+#app{max-width:520px;margin:auto;padding:18px 14px 130px}
+.glass{background:rgba(255,255,255,.75);backdrop-filter:blur(18px);border:1px solid #fff;border-radius:26px;box-shadow:0 12px 32px rgba(190,70,140,.13);padding:18px}
 .narrow{max-width:420px;margin:auto}
 .stack{display:grid;gap:14px}
 .center{text-align:center}
-.logo{width:220px;max-width:100%;height:auto;justify-self:center;font:500 32px Fraunces,serif}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.logo{width:200px;max-width:100%;height:auto;justify-self:center;display:block;margin:0 auto;font:500 32px Fraunces,serif}
 label{display:grid;gap:5px;font-weight:600;font-size:14px}
-input,select,textarea{font:inherit;color:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--violet);background:#fff;width:100%}
-button{font:700 15px Manrope,sans-serif;color:var(--ink);cursor:pointer;border:0;border-radius:99px;padding:13px 20px;background:linear-gradient(135deg,var(--violet),var(--candy))}
-button.soft{background:var(--white);border:1px solid var(--violet)}
+input,select,textarea{font:inherit;color:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--candy);background:#fff;width:100%;min-width:0}
+button,.btn{font:700 15px Manrope,sans-serif;color:#fff;cursor:pointer;border:0;border-radius:99px;padding:12px 18px;background:linear-gradient(135deg,var(--rose),var(--rose2));display:inline-block;text-align:center}
+button.soft,.btn.soft{background:#fff;color:var(--ink);border:1px solid var(--candy)}
+button.mini{padding:7px 12px;font-size:13px}
+button:disabled{opacity:.5}
 :focus-visible{outline:3px solid #7B5CC4;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:flex;align-items:center;gap:6px;background:#fff;padding:8px 12px;border-radius:99px}
 .chips input{width:auto}
-.badge{display:inline-block;background:var(--pink);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
-.muted{color:var(--muted);font-size:14px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px}
+.chip{background:#fff;color:var(--ink);border:1px solid var(--candy);padding:8px 12px;font-size:13px}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.badge{display:inline-block;background:var(--blush);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+.error{color:#B00045;font-weight:700}.error:empty{display:none}
 .big{font:500 34px Fraunces,serif}
-progress{width:100%;height:10px;accent-color:#9B7BDB}
-.task{display:flex;gap:10px;align-items:center;font-weight:400;padding:6px 0}
-.task input{width:auto}
-.task input:checked+span{text-decoration:line-through;color:var(--muted)}
-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(440px,94%);display:flex;justify-content:space-around;align-items:center;padding:8px}
-nav button{background:none;padding:10px}
-nav .ai{width:62px;height:62px;margin-top:-34px;background:linear-gradient(135deg,var(--violet),var(--candy));box-shadow:0 0 28px var(--violet)}
-dialog{border:0;border-radius:26px;padding:24px;width:min(360px,92%);margin:auto;color:var(--ink)}
-dialog::backdrop{background:rgba(53,37,79,.3)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.day{padding:8px 0;border-radius:10px;background:#fff}.day.on{background:var(--candy)}.day.due{outline:2px dashed #7B5CC4}
-.task{justify-content:space-between}
+progress{width:100%;height:10px;accent-color:var(--rose)}
+input[type=range]{padding:0;border:0;accent-color:var(--rose)}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0}
+.item label{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--rose);flex:none}
+.item input:checked+span{text-decoration:line-through;color:var(--muted)}
+.hero{position:relative;text-align:center;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(190,70,140,.16)}
+.cover{height:170px;background:linear-gradient(135deg,#FF9EC4,#D9C2FF 55%,#FFD3B8)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .edit{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.88);color:var(--ink);padding:7px 12px;font-size:12px}
+.avatar{width:108px;height:108px;margin:-56px auto 0;position:relative;display:grid;place-items:center;border-radius:50%;border:5px solid #fff;background:var(--blush);box-shadow:0 0 34px #FF9EC4;overflow:hidden;cursor:pointer;font:500 40px Fraunces,serif}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:28px;padding:10px 16px 2px}
+.hero p{padding:0 16px 16px}
+.hero .chips{justify-content:center;padding:0 12px 18px}
+.tiles{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px}
+.tiles button{flex:0 0 130px;background:#fff;color:var(--ink);border-radius:22px;text-align:left;padding:14px;box-shadow:0 8px 20px rgba(190,70,140,.12)}
+.tiles span{font-size:26px;display:block}.tiles small{display:block;font-weight:600;color:var(--muted)}
+.ring{--p:0;width:200px;height:200px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--rose) calc(var(--p)*1%),var(--blush) 0)}
+.ring>div{width:164px;height:164px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;padding:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal small{font-weight:700;color:var(--muted)}
+.cal button{aspect-ratio:1;padding:0;border-radius:50%;background:transparent;color:var(--ink);border:2px solid transparent;font-size:14px;font-weight:600}
+.cal button.period{background:var(--rose);color:#fff}
+.cal button.predicted{background:var(--blush);border:2px dashed var(--rose)}
+.cal button.fertile{border-color:#2FA98C}
+.cal button.today{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.cal button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px}
+.pick select{padding:8px 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--blush);border-radius:18px;padding:10px}
+nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(480px,95%);display:flex;justify-content:space-around;align-items:center;padding:6px;z-index:5;background:rgba(255,255,255,.92)}
+nav button{background:none;color:var(--muted);padding:6px 8px;font-size:11px;display:grid;justify-items:center}
+nav button b{font-size:20px;line-height:1.3}
+nav button.on{color:var(--rose)}
+nav .ai{width:62px;height:62px;margin-top:-34px;color:#fff;background:conic-gradient(from 200deg,#FF7FB0,#C9A6FF,#8FD6FF,#FFB199,#FF7FB0);box-shadow:0 0 26px #FF9EC4;place-content:center;font-size:15px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(440px,92%);background:var(--ink);color:#fff;padding:14px 18px;border-radius:18px;z-index:9;font-weight:600}
+.admin #app{max-width:960px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.orb{width:96px;height:96px;margin:auto;border-radius:50%;background:conic-gradient(#FF7FB0,#C9A6FF,#8FD6FF,#FFB199,#FF7FB0);filter:blur(3px);box-shadow:0 0 46px #FF9EC4;animation:spin 7s linear infinite}
+.chat{display:grid;gap:8px}
+.bubble{justify-self:start;max-width:85%;background:#fff;padding:11px 15px;border-radius:20px 20px 20px 5px;box-shadow:0 6px 16px rgba(190,70,140,.12);overflow-wrap:anywhere}
+.bubble.mine{justify-self:end;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border-radius:20px 20px 5px 20px}
+.tiles.ideas button{flex:0 0 auto;border-radius:99px;font-size:13px;padding:10px 14px}
+.hero .reply{margin:0 14px 16px;padding:10px 14px;background:var(--blush);border-radius:16px;font-weight:600;font-size:14px}
+.bit{position:fixed;left:50%;top:65%;font-size:24px;pointer-events:none;z-index:8}
+button,.btn{transition:transform .15s}
+button:active,.btn:active{transform:scale(.94)}
+.enter>*{animation:rise .45s both}
+.enter>*:nth-child(2){animation-delay:.07s}.enter>*:nth-child(3){animation-delay:.14s}.enter>*:nth-child(n+4){animation-delay:.2s}
+.avatar{animation:glow 3s ease-in-out infinite}
+.cover{background-size:200% 200%;animation:drift 9s ease-in-out infinite alternate}
+nav .ai{animation:glow 3s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{box-shadow:0 0 48px #FF7FB0}}
+@keyframes drift{to{background-position:100% 100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -165,104 +220,413 @@ function onboarding(p) {
     });
 }
 const today = () => new Date().toLocaleDateString('en-CA');
-let me, cfg, rows = [];
+const utc = d => Date.parse(d);
+const addDays = (d, n) => new Date(utc(d) + n * 864e5).toISOString().slice(0, 10);
+const gap = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const nice = (d, o = { day: 'numeric', month: 'short' }) => new Date(d + 'T12:00').toLocaleDateString('en-GB', o);
+let me, cfg, rows = [], loadedOn, current = 'Home';
+let calMonth = today().slice(0, 7), selected = today(), cycleTab = 'Calendar';
+let photos = { avatar: '', cover: '' };
 const ok = ({ data, error }) => { if (error) throw error; return data; };
 const of = kind => rows.filter(r => r.kind === kind);
-const load = async () => { rows = ok(await auth.db.from('entries').select('*').order('day', { ascending: false }).order('id', { ascending: false }).limit(1000)); };
-const add = async (kind, data, day = today()) => ok(await auth.db.from('entries').insert({ kind, data, day }));
+// The newer record types are saved as "task" rows with a label in data.k, so the database needs no changes.
+const EXTRA = ['mood', 'daylog', 'routine', 'routinelog', 'reminder'];
+const query = () => auth.db.from('entries').select('*').order('day', { ascending: false }).order('id', { ascending: false });
+const unpack = r => r.data?.k ? { ...r, kind: r.data.k } : r;
+const load = async () => {
+  const [main, daily] = await Promise.all([
+    query().neq('kind', 'water').or('data->>k.is.null,data->>k.not.in.(routinelog,mood,photo)').limit(1000),
+    query().or('kind.eq.water,data->>k.in.(routinelog,mood)').eq('day', today())
+  ]);
+  rows = [...ok(main), ...ok(daily)].map(unpack);
+  loadedOn = today();
+};
+const add = async (kind, data, day = today()) => ok(await auth.db.from('entries').insert(EXTRA.includes(kind) ? { kind: 'task', data: { ...data, k: kind }, day } : { kind, data, day }));
+const update = async (id, data) => { const k = find(id)?.data.k; return ok(await auth.db.from('entries').update({ data: k ? { ...data, k } : data }).eq('id', id)); };
+const remove = async id => ok(await auth.db.from('entries').delete().eq('id', id));
+const find = id => rows.find(r => r.id == id);
 const money = (n, c = me.currency || 'LKR') => `${c} ${Number(n).toLocaleString('en', { maximumFractionDigits: 2 })}`;
 function totals(period) {
   const t = { Income: 0, Expense: 0, Savings: 0 };
   of('money').filter(r => r.day.startsWith(period) && r.data.currency === (me.currency || 'LKR')).forEach(r => t[r.data.type] += Number(r.data.amount));
   return t;
 }
-function nextPeriod() {
-  const starts = of('period').map(r => Date.parse(r.day)).sort((a, b) => b - a);
-  if (!starts.length) return null;
-  const gaps = starts.slice(1).map((s, i) => (starts[i] - s) / 864e5).filter(g => g >= 21 && g <= 45).slice(0, 6);
-  const length = gaps.length ? Math.round(gaps.reduce((a, b) => a + b) / gaps.length) : 28;
-  return new Date(starts[0] + length * 864e5).toISOString().slice(0, 10);
+function toast(message) {
+  const el = Object.assign(document.createElement('div'), { className: 'toast', textContent: message });
+  el.setAttribute('role', 'status');
+  document.body.append(el);
+  setTimeout(() => el.remove(), 7000);
 }
+
+/* ---------- Cycle maths (estimates only) ---------- */
+function cycle() {
+  const periods = of('period').slice().sort((a, b) => a.day.localeCompare(b.day));
+  if (!periods.length) return null;
+  const gaps = periods.slice(1).map((p, i) => gap(periods[i].day, p.day)).filter(g => g >= 21 && g <= 45).slice(-6);
+  const length = gaps.length ? Math.round(gaps.reduce((a, b) => a + b) / gaps.length) : 28;
+  const spans = periods.filter(p => p.data.end).map(p => gap(p.day, p.data.end) + 1).slice(-6);
+  const bleed = spans.length ? Math.round(spans.reduce((a, b) => a + b) / spans.length) : 5;
+  const last = periods.at(-1).day;
+  return { periods, length, bleed, last, next: addDays(last, length) };
+}
+const nextPeriod = () => cycle()?.next || null;
+const endOf = (p, c) => p.data.end || [addDays(p.day, c.bleed - 1), today() > p.day ? today() : p.day].sort()[0];
+const periodOn = (d, c) => c?.periods.find(p => d >= p.day && d <= endOf(p, c));
+function dayType(d, c) {
+  if (!c) return '';
+  if (periodOn(d, c)) return 'period';
+  if (d <= c.last || gap(c.next, d) > c.length * 12) return '';
+  const since = gap(c.next, d);
+  if (since >= 0 && since % c.length < c.bleed && d >= today()) return 'predicted';
+  const upcoming = since < 0 ? c.next : addDays(c.next, (Math.floor(since / c.length) + 1) * c.length);
+  const before = gap(d, upcoming);
+  return before >= 13 && before <= 19 ? 'fertile' : '';
+}
+function status(c) {
+  if (!c) return { big: 'Log period', small: 'Add your last period to start', p: 0 };
+  const day = gap(c.last, today()) + 1, left = gap(today(), c.next);
+  if (periodOn(today(), c)) return { big: `Day ${day}`, small: 'of your period', p: day / c.length * 100, day, left };
+  if (left > 0) return { big: `${left} day${left > 1 ? 's' : ''}`, small: 'until your next period', p: day / c.length * 100, day, left };
+  if (left === 0) return { big: 'Today', small: 'your period may start', p: 100, day, left };
+  return { big: `${-left} day${left < -1 ? 's' : ''}`, small: 'later than estimated', p: 100, day, left };
+}
+const ring = s => `<div class="ring" style="--p:${Math.min(100, s.p)}"><div><div class="big">${s.big}</div><span class="muted">${s.small}</span></div></div>`;
+
+/* ---------- Small pieces ---------- */
 const water = () => of('water').filter(r => r.day === today()).length;
 const tasksToday = () => of('task').filter(r => r.day === today());
-const del = r => `<button class="soft" data-del="${r.id}" aria-label="Delete">✕</button>`;
-const tick = r => `<div class="task"><label class="task"><input type="checkbox" data-tick="${r.id}" ${r.data.done ? 'checked' : ''}><span>${esc(r.data.title)} <small class="muted">${r.day} ${esc(r.data.priority || '')}</small></span></label>${del(r)}</div>`;
+const loggedStep = id => of('routinelog').find(r => r.day === today() && r.data.routine == id);
+const del = r => `<button class="soft mini" data-del="${r.id}" aria-label="Delete">✕</button>`;
+const tick = r => `<div class="item"><label><input type="checkbox" data-tick="${r.id}" ${r.data.done ? 'checked' : ''}><span>${esc(r.data.title)} <small class="muted">${nice(r.day)} ${esc(r.data.time || '')} ${esc(r.data.priority || '')}</small></span></label>${del(r)}</div>`;
 const none = '<p class="muted">Nothing added yet.</p>';
 const dateField = label => field(label, 'day', 'date', `required value="${today()}"`);
 const addForm = (id, body, label) => `<form class="stack glass" data-add="${id}">${body}<button>${label}</button></form>`;
+const MOODS = ['😊 Great', '🙂 Good', '😐 Okay', '😔 Low', '😴 Tired'];
+const SYMPTOMS = ['Cramps', 'Headache', 'Bloating', 'Acne', 'Tired', 'Mood swings', 'Cravings', 'Back pain'];
+const FLOW = ['Light', 'Medium', 'Heavy'];
+const firstName = () => me.full_name?.trim().split(' ')[0] || me.username || 'there';
 
 const views = {
+  Home() {
+    const t = totals(today().slice(0, 7)), mine = tasksToday(), done = mine.filter(r => r.data.done).length;
+    const mood = of('mood').find(r => r.day === today())?.data.mood;
+    const steps = of('routine'), stepsDone = steps.filter(r => loggedStep(r.id)).length;
+    const hour = new Date().getHours();
+    const tiles = [['Money', '💰', 'Money', money(t.Income - t.Expense - t.Savings)], ['My Days', '✅', 'My Days', `${mine.length - done} open today`], ['Glow', '✨', 'Skin & glow', `${stepsDone} of ${steps.length} steps`], ['Dreams', '🌙', 'Dreams', `${of('dream').length} goals`], ['Reminders', '🔔', 'Reminders', `${of('reminder').length} set`]];
+    const chosen = me.sections || SECTIONS;
+    const section = { Money: 'Money', 'My Days': 'Tasks', Glow: 'Self-care', Dreams: 'Goals' };
+    return `<div class="hero"><div class="cover">${photos.cover ? `<img src="${esc(photos.cover)}" alt="">` : ''}</div>
+      <label class="btn edit">Change cover<input type="file" accept="image/*" data-photo="cover" hidden></label>
+      <label class="avatar" title="Change profile photo">${photos.avatar ? `<img src="${esc(photos.avatar)}" alt="Your profile photo">` : esc(firstName()[0].toUpperCase())}<input type="file" accept="image/*" data-photo="avatar" hidden></label>
+      <h1>Hi ${esc(firstName())} 🌸</h1>
+      <p>Good ${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}! How was your day today?</p>
+      <div class="chips">${MOODS.map(m => `<button class="chip ${m === mood ? 'on' : ''}" data-mood="${m}" aria-pressed="${m === mood}">${m}</button>`).join('')}</div>${mood ? `<p class="reply">${MOOD_REPLY[mood] || ''}</p>` : ''}</div>
+    ${cfg.notes.map(n => `<p class="glass">📣 ${esc(n.message)}</p>`).join('')}
+    <div class="tiles">${tiles.filter(x => allowed(x[0]) && (!section[x[0]] || chosen.includes(section[x[0]]))).map(([v, icon, name, info]) => `<button data-go="${v}"><span>${icon}</span>${name}<small>${esc(info)}</small></button>`).join('')}</div>
+    ${allowed('Cycle') && chosen.includes('Cycle') ? `<div class="glass stack center">${ring(status(cycle()))}<button data-go="Cycle">+ Log period</button></div>` : ''}
+    ${allowed('My Days') ? `<div class="glass"><h3>Today's tasks</h3><p class="muted">${done} of ${mine.length} done</p><progress max="${mine.length || 1}" value="${done}"></progress>${mine.map(tick).join('')}<button class="soft mini" data-go="My Days">+ Add a task</button></div>` : ''}
+    ${allowed('Glow') ? `<div class="glass row"><div><h3>Water 💧</h3><span class="muted">${water()} of 8 glasses</span></div><button data-water>+ 1 glass</button></div>` : ''}`;
+  },
+  Cycle() {
+    const c = cycle(), s = status(c), [y, m] = calMonth.split('-').map(Number);
+    const tabs = `<div class="wrap">${['Calendar', 'Phases'].map(t => `<button class="chip ${t === cycleTab ? 'on' : ''}" data-tab="${t}">${t}</button>`).join('')}</div>`;
+    const stats = c ? `<div class="glass stats"><div><b class="big">${s.day}</b><br><span class="muted">cycle day</span></div><div><b class="big">${Math.max(0, s.left)}</b><br><span class="muted">days to next</span></div><div><b class="big">${c.length}</b><br><span class="muted">day cycle</span></div></div>` : '';
+    const disclaimer = '<p class="muted">Predictions and fertile days are estimates. Do not use them as contraception or medical advice.</p>';
+    if (cycleTab === 'Phases') {
+      const ov = c ? c.length - 14 : 14;
+      const phases = [['Period', 1, c?.bleed || 5], ['Follicular', (c?.bleed || 5) + 1, ov - 2], ['Around ovulation', ov - 1, ov + 1], ['Luteal', ov + 2, c?.length || 28]];
+      return tabs + stats + `<div class="glass">${phases.map(([n, a, b]) => `<div class="item"><span><b>${n}</b><br><span class="muted">About day ${a} to ${b}</span></span>${s.day >= a && s.day <= b ? '<span class="badge">You are here</span>' : ''}</div>`).join('')}</div>` + disclaimer;
+    }
+    const blanks = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate();
+    const cells = Array.from({ length: days }, (_, i) => { const d = `${calMonth}-${String(i + 1).padStart(2, '0')}`; return `<button class="${dayType(d, c)} ${d === today() ? 'today' : ''} ${d === selected ? 'sel' : ''}" data-day="${d}" aria-label="${nice(d, { day: 'numeric', month: 'long' })}">${i + 1}</button>`; }).join('');
+    const thisYear = new Date().getFullYear(), from = Math.min(thisYear - 5, y), to = Math.max(thisYear + 2, y);
+    const log = of('daylog').find(r => r.day === selected)?.data || {};
+    const inside = periodOn(selected, c);
+    const open = c?.periods.filter(p => p.day < selected && gap(p.day, selected) <= 10).at(-1);
+    const past = selected <= today();
+    const actions = !past ? '<p class="muted">This day is in the future. You can log it when it arrives.</p>' :
+      `<div class="wrap">${inside ? `<button class="soft" data-removeperiod="${inside.id}">Remove this period</button>` : '<button data-start>Period started this day</button>'}${open && (!inside || inside.id === open.id) ? `<button class="soft" data-end="${open.id}">Period ended this day</button>` : ''}</div>
+      <b>Flow</b><div class="wrap">${FLOW.map(f => `<button class="chip ${log.flow === f ? 'on' : ''}" data-flow="${f}">${f}</button>`).join('')}</div>
+      <b>Symptoms</b><div class="wrap">${SYMPTOMS.map(x => `<button class="chip ${log.symptoms?.includes(x) ? 'on' : ''}" data-symptom="${x}">${x}</button>`).join('')}</div>`;
+    return tabs + `<div class="glass stack">
+      <div class="row pick"><button class="soft mini" data-month="-1" aria-label="Previous month">‹</button>
+      <select id="month" aria-label="Month">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${i + 1 === m ? 'selected' : ''}>${new Date(2000, i).toLocaleString('en', { month: 'long' })}</option>`).join('')}</select>
+      <select id="year" aria-label="Year">${Array.from({ length: to - from + 1 }, (_, i) => `<option ${from + i === y ? 'selected' : ''}>${from + i}</option>`).join('')}</select>
+      <button class="soft mini" data-month="1" aria-label="Next month">›</button></div>
+      <div class="cal">${['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(d => `<small>${d}</small>`).join('')}${'<span></span>'.repeat(blanks)}${cells}</div>
+      <p class="muted"><span class="dot" style="background:var(--rose)"></span>Period <span class="dot" style="border:2px dashed var(--rose)"></span>Predicted <span class="dot" style="border:2px solid #2FA98C"></span>Fertile (estimate)</p>
+      <button class="soft mini" data-today>Back to today</button></div>
+      <div class="glass stack"><h3>${nice(selected, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h3>${actions}</div>
+      ${stats}
+      <div class="glass"><h3>History</h3>${c ? c.periods.slice().reverse().map(p => `<div class="item"><span>${nice(p.day, { day: 'numeric', month: 'short', year: 'numeric' })} to ${p.data.end ? nice(p.data.end) : '…'} <small class="muted">${esc(p.data.note || '')}</small></span>${del(p)}</div>`).join('') : none}</div>` + disclaimer;
+  },
+  'My Days'() {
+    return addForm('task', field('Task, appointment or birthday', 'title', 'text', 'required') + dateField('Date') + field('Remind me at (optional)', 'time', 'time') + select('Priority', 'priority', ['Normal', 'High', 'Low']), 'Add') +
+      `<div class="glass">${of('task').slice().reverse().map(tick).join('') || none}</div>`;
+  },
+  Glow() {
+    const steps = of('routine').slice().sort((a, b) => a.id > b.id ? 1 : -1);
+    const group = slot => {
+      const list = steps.filter(r => r.data.slot === slot);
+      return `<div class="glass"><h3>${slot === 'Morning' ? '☀️' : '🌙'} ${slot} routine</h3>${list.map(r => `<div class="item"><label><input type="checkbox" data-step="${r.id}" ${loggedStep(r.id) ? 'checked' : ''}><span>${esc(r.data.title)} <small class="muted">${esc(r.data.time || '')}</small></span></label>${del(r)}</div>`).join('') || none}</div>`;
+    };
+    return group('Morning') + group('Night') +
+      addForm('routine', '<h3>Add a skin step</h3>' + field('Step', 'title', 'text', 'required placeholder="Cleanser, sunscreen…"') + select('When', 'slot', ['Morning', 'Night']) + field('Remind me at (optional)', 'time', 'time'), 'Add step') +
+      `<div class="glass stack center"><h3>Water today</h3><div class="big">${water()} of 8</div><button data-water>Add a glass</button></div>`;
+  },
+  Dreams() {
+    const card = r => {
+      const { start, end, title } = r.data, p = Number(r.data.progress) || 0;
+      const left = end ? gap(today(), end) : null;
+      return `<div class="glass stack"><div class="row"><h3>${esc(title)}</h3>${del(r)}</div>
+        ${end ? `<p class="muted">${nice(start || r.day)} to ${nice(end, { day: 'numeric', month: 'short', year: 'numeric' })} · <span class="badge">${p >= 100 ? 'Achieved 🎉' : left < 0 ? `${-left} days past target` : `${left} days left`}</span></p>` : ''}
+        <label>Progress: <span>${p}%</span><input type="range" min="0" max="100" step="5" value="${p}" data-progress="${r.id}"></label></div>`;
+    };
+    return (of('dream').map(card).join('') || `<div class="glass">${none}</div>`) +
+      addForm('dream', '<h3>New dream</h3>' + field('My dream', 'title', 'text', 'required') + field('Start', 'start', 'date', `required value="${today()}"`) + field('Achieve it by', 'end', 'date', 'required'), 'Add dream');
+  },
+  Reminders() {
+    const allowedNow = window.Notification?.permission === 'granted';
+    return `<div class="glass stack"><h3>Notifications</h3>${allowedNow ? '<p><span class="badge">On</span> Alerts show while POCKII is open. On phones they appear inside the app.</p><button class="soft" data-testnote>Send a test</button>' : '<button data-allow>Turn on notifications</button>'}
+      <p class="muted">For alerts when POCKII is closed, add your reminders to your phone calendar below.</p><button class="soft" data-ics>Add to phone calendar</button></div>` +
+      addForm('reminder', '<h3>New reminder</h3>' + field('Remind me to', 'title', 'text', 'required') + field('Time', 'time', 'time', 'required') + select('Repeat', 'repeat', ['Daily', 'Once']) + dateField('Date (or first day)'), 'Set reminder') +
+      `<div class="glass">${of('reminder').map(r => `<div class="item"><span>🔔 ${esc(r.data.title)}<br><span class="muted">${esc(r.data.time)} · ${r.data.repeat === 'Daily' ? 'every day' : nice(r.day)}</span></span>${del(r)}</div>`).join('') || none}</div>`;
+  },
   Money() {
     const t = totals(today().slice(0, 7));
     return `<div class="glass"><h2>This month</h2><p>Income ${money(t.Income)}<br>Expenses ${money(t.Expense)}<br>Savings ${money(t.Savings)}</p><div class="big">${money(t.Income - t.Expense - t.Savings)}</div><p class="muted">Available</p></div>` +
       addForm('money', select('Type', 'type', ['Expense', 'Income', 'Savings']) + field('Amount', 'amount', 'number', 'required min="0.01" step="0.01"') + field('What for?', 'title', 'text', 'required') + dateField('Date'), 'Add') +
-      `<div class="glass">${of('money').map(r => `<p>${r.day} · ${esc(r.data.title)} · ${esc(r.data.type)} ${money(r.data.amount, r.data.currency)} ${del(r)}</p>`).join('') || none}</div>`;
-  },
-  Cycle() {
-    const next = nextPeriod();
-    const month = today().slice(0, 7), days = new Date(month.slice(0, 4), month.slice(5), 0).getDate();
-    const marked = d => of('period').some(r => d >= r.day && d <= (r.data.end || r.day));
-    const cal = Array.from({ length: days }, (_, i) => { const d = `${month}-${String(i + 1).padStart(2, '0')}`; return `<span class="day ${marked(d) ? 'on' : d === next ? 'due' : ''}">${i + 1}</span>`; }).join('');
-    return `<div class="glass"><h2>${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h2><div class="cal">${cal}</div><p>${next ? `Next period around <b>${next}</b>` : 'Add your last period to see an estimate.'}</p><p class="muted">An estimate only, not medical advice or contraception guidance.</p></div>` +
-      addForm('period', dateField('Start date') + field('End date (optional)', 'end', 'date') + field('Symptoms, mood or notes', 'note'), 'Save period') +
-      `<div class="glass">${of('period').map(r => `<p>${r.day} to ${esc(r.data.end || '…')} ${esc(r.data.note)} ${del(r)}</p>`).join('') || none}</div>`;
-  },
-  'My Days'() {
-    return addForm('task', field('Task, appointment or birthday', 'title', 'text', 'required') + dateField('Date') + select('Priority', 'priority', ['Normal', 'High', 'Low']), 'Add') +
-      `<div class="glass">${of('task').slice().reverse().map(tick).join('') || none}</div>`;
-  },
-  Glow() {
-    return `<div class="glass"><h2>Water today</h2><div class="big">${water()} of 8</div><button data-water>Add a glass</button></div>` +
-      addForm('task', field('Add to today’s self-care', 'title', 'text', 'required') + `<input type="hidden" name="day" value="${today()}"><input type="hidden" name="priority" value="Self-care">`, 'Add') +
-      `<div class="glass">${tasksToday().filter(r => r.data.priority === 'Self-care').map(tick).join('') || none}</div>`;
-  },
-  Dreams() {
-    return addForm('dream', field('My goal', 'title', 'text', 'required') + field('Progress (%)', 'progress', 'number', 'required min="0" max="100" value="0"'), 'Add goal') +
-      `<div class="glass">${of('dream').map(r => `<p>${esc(r.data.title)} · ${Number(r.data.progress)}% ${del(r)}</p><progress max="100" value="${Number(r.data.progress)}"></progress>`).join('') || none}<p class="muted">To change progress, delete the goal and add it again.</p></div>`;
+      `<div class="glass">${of('money').map(r => `<div class="item"><span>${nice(r.day)} · ${esc(r.data.title)} · ${esc(r.data.type)} ${money(r.data.amount, r.data.currency)}</span>${del(r)}</div>`).join('') || none}</div>`;
   },
   AI() {
-    return addForm('ask', field('Ask about your money, tasks or period', 'q', 'text', 'required placeholder="How much did I spend today?"'), 'Ask') + '<div class="glass" id="answer">I give simple answers from your own records.</div>';
+    const ideas = ['How is my day?', 'Give me a simple skin care tip', 'Add task call the supplier', 'Remind me to drink water at 4pm', 'I spent 500 on lunch', 'I drank water', 'When is my period?', 'Motivate me'];
+    return `<div class="orb" aria-hidden="true"></div><p class="center muted">Ask me anything, or tell me to add things. Please do not type private details into AI questions.</p>
+      <div class="chat" aria-live="polite">${chat.map(m => `<p class="bubble ${m.me ? 'mine' : ''}">${esc(m.text)}</p>`).join('')}</div>
+      <div class="tiles ideas">${ideas.map(i => `<button type="button" data-idea="${i}">${i}</button>`).join('')}</div>
+      <form class="glass row" data-add="ask"><input name="q" aria-label="Message" placeholder="Ask or tell me something…" autocomplete="off" required>
+      ${window.SpeechRecognition || window.webkitSpeechRecognition ? '<button type="button" class="soft" data-voice aria-label="Speak">🎤</button>' : ''}<button aria-label="Send">➤</button></form>`;
+  },
+  More() {
+    return `<div class="glass stack">${[['Money', '💰'], ['Glow', '✨ Skin &'], ['Dreams', '🌙'], ['Reminders', '🔔']].filter(([n]) => allowed(n)).map(([n, i]) => `<button class="soft" data-go="${n}">${i} ${n}</button>`).join('')}<button class="soft" id="edit">Profile and settings</button><button class="soft" id="out">Log out</button></div>`;
   }
 };
-function answer(q) {
-  q = q.toLowerCase();
-  if (/spen[dt]|expense/.test(q)) return `You spent ${money(totals(q.includes('month') ? today().slice(0, 7) : today()).Expense)} ${q.includes('month') ? 'this month' : 'today'}.`;
-  if (/sav/.test(q)) return `You saved ${money(totals(today().slice(0, 7)).Savings)} this month.`;
-  if (/period/.test(q)) return nextPeriod() ? `Estimated next period: ${nextPeriod()}.` : 'Add a period in Cycle first.';
-  if (/task|today/.test(q)) return tasksToday().filter(r => !r.data.done).map(r => r.data.title).join(', ') || 'No open tasks today.';
-  if (/water/.test(q)) return `${water()} of 8 glasses today.`;
-  return 'I can answer about spending, savings, tasks, water and your next period.';
+let chat = [];
+const CHEERS = ['Small steps still move you forward. Pick one tiny thing and start there.', 'You are building something of your own. Today counts.', 'Done is better than perfect. You have got this.', 'Be as kind to yourself as you would be to a friend.'];
+const MOOD_REPLY = { '😊 Great': 'Love that! Hold on to this feeling ✨', '🙂 Good': 'Nice. A good day is worth noticing 🌷', '😐 Okay': 'Okay is perfectly fine. One small treat for yourself?', '😔 Low': 'I am sorry today feels heavy. Be gentle with yourself, and reach out to someone you trust.', '😴 Tired': 'Rest is productive too. Try to get an early night 🌙' };
+function clock(text) {
+  const m = text.match(/\bat\s+(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\b/i);
+  if (!m) return null;
+  let h = Number(m[1]);
+  if (m[3]) h = h % 12 + (m[3].toLowerCase() === 'pm' ? 12 : 0);
+  const min = Number(m[2] || 0);
+  return h < 24 && min < 60 ? { time: `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`, part: m[0] } : null;
 }
-const allowed = n => !cfg.off.includes(({ 'My Days': 'Tasks', Glow: 'Self-care', Dreams: 'Goals' })[n] || n);
+async function answer(text) {
+  const q = text.toLowerCase().trim();
+  if (/suicid|kill myself|end my life|want to die|self.?harm|hurt(ing)? myself/.test(q)) return 'I am really glad you told me. You deserve support from a real person now. In Sri Lanka you can call 1926 (National Mental Health Helpline), any time. If you are in immediate danger, call 1990 for an ambulance, and please ask someone you trust to stay with you.';
+  const day = q.includes('tomorrow') ? addDays(today(), 1) : today();
+  const tidy = s => s.replace(/\b(today|tomorrow|every ?day|daily)\b/gi, '').replace(/\s+/g, ' ').trim();
+  let m;
+  if ((m = text.match(/^\s*remind me(?: to)?\s+(.+)/i))) {
+    if (!allowed('Reminders')) return 'Reminders are switched off at the moment.';
+    const at = clock(m[1]);
+    if (!at) return 'What time? Try: remind me to call mum at 6pm';
+    const title = tidy(m[1].replace(at.part, ''));
+    const daily = /every ?day|daily/.test(q);
+    await add('reminder', { title, time: at.time, repeat: daily ? 'Daily' : 'Once' }, day);
+    return `Done 🔔 I will remind you to ${title} at ${at.time}${daily ? ' every day' : day === today() ? ' today' : ' tomorrow'}.`;
+  }
+  if ((m = text.match(/^\s*(?:add (?:a )?task|new task|todo)\s*:?\s+(.+)/i))) {
+    if (!allowed('My Days')) return 'Tasks are switched off at the moment.';
+    const at = clock(m[1]), title = tidy(at ? m[1].replace(at.part, '') : m[1]);
+    await add('task', { title, priority: 'Normal', ...(at && { time: at.time }) }, day);
+    return `Added "${title}" for ${day === today() ? 'today' : 'tomorrow'} ✅`;
+  }
+  if ((m = q.match(/^(?:i (?:just )?)?(spent|paid|earned|received|got|saved)\s+(?:rs\.?|lkr)?\s*([\d,]+(?:\.\d+)?)(?:\s+(?:on|for|from)\s+(.+))?/)) && allowed('Money')) {
+    const type = /spent|paid/.test(m[1]) ? 'Expense' : m[1] === 'saved' ? 'Savings' : 'Income', amount = Number(m[2].replace(/,/g, ''));
+    if (amount > 0) { await add('money', { type, amount, title: m[3] || type, currency: me.currency || 'LKR' }); return `Saved: ${type.toLowerCase()} of ${money(amount)}${m[3] ? ' for ' + m[3] : ''} 💰`; }
+  }
+  if (/^(i (just )?(drank|had)|add)\b.*\b(water|glass)/.test(q)) { await add('water', {}); return `Nice 💧 That is ${water() + 1} of 8 glasses today.`; }
+  if (/how('?s| is| was)? my day|my summary|plan for today/.test(q)) {
+    const open = tasksToday().filter(r => !r.data.done).map(r => r.data.title);
+    return `${open.length ? `You have ${open.length} open: ${open.join(', ')}.` : 'No open tasks today.'} Water: ${water()} of 8.`;
+  }
+  if (/how much.*\b(i|did i).*(spen[dt])|my (spending|expenses)/.test(q)) return `You spent ${money(totals(q.includes('month') ? today().slice(0, 7) : today()).Expense)} ${q.includes('month') ? 'this month' : 'today'}.`;
+  if (/how much.*\bi\b.*save|my savings/.test(q)) return `You saved ${money(totals(today().slice(0, 7)).Savings)} this month.`;
+  if (/when.*my.*period|my next period/.test(q)) return nextPeriod() ? `Estimated next period: ${nice(nextPeriod())}. It is only an estimate.` : 'Add a period in Cycle first.';
+  if (/(my|today'?s) tasks|tasks (for )?today/.test(q)) return tasksToday().filter(r => !r.data.done).map(r => r.data.title).join(', ') || 'No open tasks today.';
+  if (/how much water|water today/.test(q)) return `${water()} of 8 glasses today.`;
+  if (/my (dreams|goals)/.test(q)) return of('dream').map(r => `${r.data.title}: ${r.data.progress || 0}%`).join(', ') || 'Add your first dream in Dreams 🌙';
+  if (/^motivate me|inspire me/.test(q)) return CHEERS[Math.floor(Math.random() * CHEERS.length)];
+  return askAI(text);
+}
+// Real AI answers come from the "ai" function in Supabase. Only the chat text is sent, never saved records.
+async function askAI(text) {
+  if (!(me.age >= 18)) return 'AI answers are for ages 18 and over. Add your age in More > Profile and settings. I can still add tasks and reminders for you.';
+  const history = chat.filter(m => m.ai).concat({ me: true, text });
+  try {
+    const { data, error } = await auth.db.functions.invoke('ai', { body: { messages: history } });
+    if (error) throw new Error((await error.context?.json?.().catch(() => null))?.error || '');
+    lastFromAI = true;
+    return data.reply;
+  } catch (e) {
+    return e.message && !/fetch|non-2xx/i.test(e.message) ? e.message : 'The AI is not connected yet. I can still add tasks, reminders, water and spending.';
+  }
+}
+let lastFromAI = false;
+const FEATURE = { 'My Days': 'Tasks', Glow: 'Self-care', Dreams: 'Goals' };
+const allowed = n => !cfg.off.includes(FEATURE[n] || n);
 
-function dashboard(p, settings) { me = p; cfg = settings; show('Home'); }
+/* ---------- Photos ---------- */
+const photoKey = kind => `pockii-${kind}-${me.id || me.email}`;
+const local = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } } };
+async function loadPhotos() {
+  for (const kind of ['avatar', 'cover']) photos[kind] = local.get(photoKey(kind)) || '';
+  try {
+    for (const r of ok(await query().eq('data->>k', 'photo')).reverse()) photos[r.data.slot] = r.data.image;
+  } catch { /* keep the copy on this device */ }
+}
+async function savePhoto(kind, file) {
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, (kind === 'avatar' ? 500 : 1200) / Math.max(img.width, img.height));
+  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * scale), height: Math.round(img.height * scale) });
+  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+  const url = canvas.toDataURL('image/jpeg', 0.82);
+  photos[kind] = url;
+  const kept = local.set(photoKey(kind), url);
+  try {
+    const old = ok(await query().eq('data->>k', 'photo').eq('data->>slot', kind));
+    ok(await auth.db.from('entries').insert({ kind: 'task', data: { k: 'photo', slot: kind, image: url }, day: today() }));
+    for (const r of old) await remove(r.id);
+  } catch {
+    toast(kept ? 'Photo saved on this device only.' : 'Photo could not be saved.');
+  }
+}
+
+/* ---------- Reminders ---------- */
+async function notify(title, body) {
+  toast(`🔔 ${title}: ${body}`);
+  if (window.Notification?.permission !== 'granted') return;
+  try {
+    new Notification(title, { body });
+  } catch { /* phones block this; the on-screen message above still shows */ }
+}
+function schedule() {
+  const list = [];
+  of('reminder').filter(r => r.data.repeat === 'Daily' ? r.day <= today() : r.day === today()).forEach(r => list.push([r.id, r.data.time, 'Reminder', r.data.title]));
+  tasksToday().filter(r => r.data.time && !r.data.done).forEach(r => list.push([r.id, r.data.time, 'Task', r.data.title]));
+  of('routine').filter(r => r.data.time && !loggedStep(r.id)).forEach(r => list.push([r.id, r.data.time, 'Skin routine', r.data.title]));
+  const c = allowed('Cycle') && cycle();
+  if (c && gap(today(), c.next) === 2) list.push(['cycle', '09:00', 'POCKII', 'Your cycle estimate: about 2 days to go.']);
+  return list;
+}
+async function checkReminders() {
+  if (!me || !cfg || !allowed('Reminders')) return;
+  if (loadedOn !== today()) { try { await load(); } catch { return; } }
+  const now = new Date(), minutes = now.getHours() * 60 + now.getMinutes();
+  for (const [id, time, title, body] of schedule()) {
+    const [h, m] = time.split(':').map(Number), late = minutes - (h * 60 + m);
+    const key = `pockii-sent-${today()}-${id}-${time}`;
+    if (late >= 0 && late < 60 && !local.get(key)) { local.set(key, '1'); notify(title, body); }
+  }
+}
+setInterval(checkReminders, 30000);
+function calendarFile() {
+  const clean = s => String(s).replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, ' ');
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  const event = (id, day, time, title, daily) => ['BEGIN:VEVENT', `UID:pockii-${id}@pockii`, `DTSTAMP:${stamp}`, `DTSTART:${day.replace(/-/g, '')}T${time.replace(':', '')}00`, 'DURATION:PT10M', ...(daily ? ['RRULE:FREQ=DAILY'] : []), `SUMMARY:${clean(title)}`, 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', `DESCRIPTION:${clean(title)}`, 'END:VALARM', 'END:VEVENT'];
+  const events = [
+    ...of('reminder').filter(r => r.data.repeat === 'Daily' || r.day >= today()).flatMap(r => event(r.id, r.day, r.data.time, r.data.title, r.data.repeat === 'Daily')),
+    ...of('routine').filter(r => r.data.time).flatMap(r => event(r.id, today(), r.data.time, `Skin: ${r.data.title}`, true)),
+    ...of('task').filter(r => r.data.time && !r.data.done && r.day >= today()).flatMap(r => event(r.id, r.day, r.data.time, r.data.title, false))
+  ];
+  if (!events.length) return toast('Add a reminder with a time first.');
+  const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//POCKII//EN', ...events, 'END:VCALENDAR'].join('\r\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'text/calendar' })), download: 'pockii-reminders.ics' });
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Celebrations ---------- */
+function burst(icons = ['🌸', '✨', '💖']) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 18; i++) {
+    const el = Object.assign(document.createElement('span'), { className: 'bit', textContent: icons[i % icons.length] });
+    document.body.append(el);
+    const x = (Math.random() - .5) * 340, y = -Math.random() * 320 - 60;
+    el.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 1 }, { transform: `translate(${x}px,${y}px) rotate(${x}deg) scale(1.3)`, opacity: 0 }], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => el.remove();
+  }
+}
+
+/* ---------- Screen ---------- */
+async function dashboard(p, settings) { me = p; cfg = settings; await loadPhotos(); await show('Home'); checkReminders(); }
 async function show(view) {
   try { await load(); } catch (e) { app.textContent = 'Could not load your records: ' + e.message; return; }
-  const home = () => {
-    const t = totals(today().slice(0, 7));
-    const cards = { Money: ['Money', money(t.Income - t.Expense - t.Savings) + ' available'], Cycle: ['Cycle', nextPeriod() ? 'Next around ' + nextPeriod() : 'Add your period'], Tasks: ['My Days', tasksToday().filter(r => !r.data.done).length + ' open tasks today'], 'Self-care': ['Glow', water() + ' of 8 glasses'], Goals: ['Dreams', of('dream').length + ' goals'] };
-    return `<p>Hello, <b>${esc(me.full_name?.split(' ')[0] || 'there')}</b></p>${cfg.notes.map(n => `<p class="glass">${esc(n.message)}</p>`).join('')}<div class="grid">${(me.sections || SECTIONS).filter(s => !cfg.off.includes(s)).map(s => `<section class="glass stack"><h2>${cards[s][0]}</h2><p>${esc(cards[s][1])}</p><button data-go="${cards[s][0]}">Open</button></section>`).join('')}</div>`;
-  };
-  const more = () => `<div class="glass stack">${['Cycle', 'Glow', 'Dreams'].filter(allowed).map(n => `<button data-go="${n}">${n}</button>`).join('')}<button class="soft" id="edit">Profile and settings</button><button class="soft" id="out">Log out</button></div>`;
-  app.innerHTML = `${logo}<div class="stack">${view === 'Home' ? home() : view === 'More' ? more() : `<h1>${view}</h1>` + views[view]()}<p class="error" role="alert"></p></div>
-  <nav class="glass">${['Home', 'Money', 'AI', 'My Days', 'More'].filter(n => n === 'Home' || n === 'More' || n === 'AI' || allowed(n)).map(n => `<button data-go="${n}" class="${n === 'AI' ? 'ai' : ''}">${n}</button>`).join('')}</nav>`;
-  const run = async fn => { try { await fn(); await show(view); } catch (e) { app.querySelector('.error').textContent = e.message; } };
-  const all = (s, fn) => app.querySelectorAll(s).forEach(fn);
-  all('[data-go]', b => b.onclick = () => show(b.dataset.go));
-  all('[data-del]', b => b.onclick = () => run(async () => ok(await auth.db.from('entries').delete().eq('id', b.dataset.del))));
-  all('[data-tick]', b => b.onchange = () => run(async () => ok(await auth.db.from('entries').update({ data: { ...rows.find(r => r.id == b.dataset.tick).data, done: b.checked } }).eq('id', b.dataset.tick))));
-  all('[data-water]', b => b.onclick = () => run(() => add('water', {})));
-  all('[data-add]', f => f.onsubmit = e => {
+  const moved = view !== current;
+  current = view;
+  const tabs = [['Home', '⌂'], ['Cycle', '❀'], ['AI', 'AI'], ['My Days', '✓'], ['More', '⋯']].filter(([n]) => ['Home', 'More', 'AI'].includes(n) || allowed(n));
+  app.innerHTML = `<div class="stack ${moved ? 'enter' : ''}">${view === 'Home' ? '' : `<h1>${view === 'Glow' ? 'Skin & glow' : view}</h1>`}${views[view]()}<p class="error" role="alert"></p></div>
+  <nav class="glass">${tabs.map(([n, i]) => `<button data-go="${n}" class="${n === 'AI' ? 'ai' : ''} ${n === view ? 'on' : ''}">${n === 'AI' ? 'AI' : `<b>${i}</b>${n}`}</button>`).join('')}</nav>`;
+  if (moved) scrollTo(0, 0);
+  const fail = e => { app.querySelector('.error').textContent = e.message; app.querySelector('.error').scrollIntoView({ block: 'center' }); };
+  const run = async fn => { try { await fn(); await show(view); } catch (e) { fail(e); } };
+  const all = (s, event, fn) => app.querySelectorAll(s).forEach(el => el[event] = e => fn(el, e));
+  const redraw = () => show(view);
+  const dayLog = () => of('daylog').find(r => r.day === selected);
+  const saveDay = change => run(async () => { const old = dayLog(); const data = { symptoms: [], ...old?.data, ...change(old?.data || {}) }; if (old) await update(old.id, data); else await add('daylog', data, selected); });
+  all('[data-go]', 'onclick', b => show(b.dataset.go));
+  all('[data-idea]', 'onclick', b => { const f = app.querySelector('[data-add=ask]'); f.q.value = b.dataset.idea; f.requestSubmit(); });
+  all('[data-voice]', 'onclick', b => {
+    const listener = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    listener.lang = 'en-US';
+    listener.onresult = e => { const f = app.querySelector('[data-add=ask]'); f.q.value = e.results[0][0].transcript; f.requestSubmit(); };
+    listener.onerror = () => toast('I could not hear you. Please type instead.');
+    listener.onend = () => b.textContent = '🎤';
+    b.textContent = '👂'; listener.start();
+  });
+  all('[data-del]', 'onclick', b => { if (confirm('Delete this?')) run(() => remove(b.dataset.del)); });
+  all('[data-tick]', 'onchange', b => (b.checked && burst(), run(() => update(b.dataset.tick, { ...find(b.dataset.tick).data, done: b.checked }))));
+  all('[data-step]', 'onchange', b => { b.disabled = true; if (b.checked) burst(['✨']); run(() => b.checked ? add('routinelog', { routine: b.dataset.step }) : remove(loggedStep(b.dataset.step).id)); });
+  all('[data-progress]', 'onchange', b => run(() => update(b.dataset.progress, { ...find(b.dataset.progress).data, progress: Number(b.value) })));
+  all('[data-water]', 'onclick', b => { b.disabled = true; burst(water() === 7 ? ['🎉', '💧', '💖'] : ['💧']); run(() => add('water', {})); });
+  all('[data-mood]', 'onclick', b => (burst([b.dataset.mood.split(' ')[0]]), run(async () => { const old = of('mood').find(r => r.day === today()); if (old) await update(old.id, { mood: b.dataset.mood }); else await add('mood', { mood: b.dataset.mood }); })));
+  all('[data-photo]', 'onchange', input => input.files[0] && run(() => savePhoto(input.dataset.photo, input.files[0])));
+  all('[data-tab]', 'onclick', b => { cycleTab = b.dataset.tab; redraw(); });
+  all('[data-day]', 'onclick', b => { selected = b.dataset.day; redraw(); });
+  all('[data-month]', 'onclick', b => { const [y, m] = calMonth.split('-').map(Number); const d = new Date(y, m - 1 + Number(b.dataset.month), 1); calMonth = d.toLocaleDateString('en-CA').slice(0, 7); redraw(); });
+  all('#month, #year', 'onchange', () => { calMonth = `${app.querySelector('#year').value}-${app.querySelector('#month').value.padStart(2, '0')}`; redraw(); });
+  all('[data-today]', 'onclick', () => { selected = today(); calMonth = selected.slice(0, 7); redraw(); });
+  all('[data-start]', 'onclick', b => { b.disabled = true; run(() => add('period', {}, selected)); });
+  all('[data-end]', 'onclick', b => run(() => update(b.dataset.end, { ...find(b.dataset.end).data, end: selected })));
+  all('[data-removeperiod]', 'onclick', b => { if (confirm('Remove this whole period?')) run(() => remove(b.dataset.removeperiod)); });
+  all('[data-flow]', 'onclick', b => saveDay(old => ({ flow: old.flow === b.dataset.flow ? '' : b.dataset.flow })));
+  all('[data-symptom]', 'onclick', b => saveDay(old => { const set = new Set(old.symptoms); set.has(b.dataset.symptom) ? set.delete(b.dataset.symptom) : set.add(b.dataset.symptom); return { symptoms: [...set] }; }));
+  all('[data-allow]', 'onclick', async () => { if (!window.Notification) return toast('This browser has no notifications. Use "Add to phone calendar". On iPhone, first add POCKII to your Home Screen.'); if (await Notification.requestPermission() !== 'granted') toast('Notifications are blocked. You can allow them in your browser settings.'); redraw(); });
+  all('[data-testnote]', 'onclick', () => notify('POCKII', 'Notifications are working.'));
+  all('[data-ics]', 'onclick', calendarFile);
+  all('[data-add]', 'onsubmit', (f, e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f)), kind = f.dataset.add;
-    if (kind === 'ask') return void (app.querySelector('#answer').textContent = answer(d.q));
+    if (kind === 'ask') {
+      f.querySelectorAll('button').forEach(b => b.disabled = true);
+      return void run(async () => {
+        const mine = { me: true, text: d.q }, wait = { text: 'Thinking…' };
+        app.querySelector('.chat').insertAdjacentHTML('beforeend', `<p class="bubble mine">${esc(d.q)}</p><p class="bubble">${wait.text}</p>`);
+        lastFromAI = false;
+        const reply = await answer(d.q);
+        mine.ai = lastFromAI;
+        chat.push(mine, { text: reply, ai: lastFromAI });
+        chat = chat.slice(-20);
+      })
+        .then(() => app.querySelector('.chat')?.lastElementChild?.scrollIntoView({ block: 'center' }));
+    }
     const { day, ...data } = d;
-    if (data.end && data.end < day) return void (app.querySelector('.error').textContent = 'End date is before start date.');
     if (kind === 'money') data.currency = me.currency || 'LKR';
+    if (kind === 'dream') { if (data.end < data.start) return fail(new Error('The target date is before the start date.')); data.progress = 0; }
     f.querySelector('button').disabled = true;
     run(() => add(kind, data, day || today()));
   });
-  if (view === 'More') { on('edit', () => onboarding(me)); on('out', async () => { await auth.logOut(); welcome(); }); }
+  if (view === 'More') { on('edit', () => onboarding(me)); on('out', async () => { await auth.logOut(); me = cfg = null; rows = []; chat = []; photos = { avatar: '', cover: '' }; current = 'Home'; welcome(); }); }
 }
 function newPassword() {
   page(shell('Choose a new password', field('New password','password','password','required minlength="8"'), 'Save password'), async d => {
@@ -270,6 +634,53 @@ function newPassword() {
     if (error) throw error;
     start();
   });
+}
+function adminPage() {
+const db = auth.db;
+document.body.classList.add('admin');
+const check = ({ data, error }) => { if (error) throw error; return data; };
+const run = fn => async e => {
+  e?.preventDefault();
+  try { await fn(e); } catch (err) { alert(err.message); }
+};
+function login() {
+  app.innerHTML = `<form class="glass narrow stack">${logo}<h2>Admin login</h2><label>Username<input name="u" required></label><label>Password<input name="p" type="password" required></label><button>Log in</button></form>`;
+  app.querySelector('form').onsubmit = run(async e => {
+    const f = new FormData(e.target);
+    const email = check(await db.rpc('login_email', { p_username: f.get('u'), p_password: f.get('p') }));
+    if (!email) throw new Error('Wrong username or password.');
+    check(await db.auth.signInWithPassword({ email, password: f.get('p') }));
+    await panel();
+  });
+}
+async function panel() {
+  if (!check(await db.rpc('is_admin'))) { await db.auth.signOut(); login(); throw new Error('This account is not an admin.'); }
+  const users = check(await db.rpc('admin_users'));
+  const features = check(await db.from('features').select('*').order('name'));
+  const notes = check(await db.from('announcements').select('*').order('created_at', { ascending: false }));
+  const active = users.filter(u => u.active).length;
+  app.innerHTML = `<div class="stack">${logo}<div class="row"><h1>Admin</h1><button class="soft" id="out">Log out</button></div>
+  <div class="glass stats"><div><b class="big">${users.length}</b><br><span class="muted">users</span></div><div><b class="big">${active}</b><br><span class="muted">active</span></div><div><b class="big">${users.length - active}</b><br><span class="muted">blocked</span></div></div>
+  <div class="grid">
+    <section class="glass"><h2>Features</h2><p class="muted">Untick to hide a feature from everyone.</p>${features.map(f => `<div class="item"><label><input type="checkbox" data-feature="${esc(f.name)}" ${f.enabled ? 'checked' : ''}>${esc(f.name)}</label></div>`).join('')}</section>
+    <section class="glass stack"><h2>Announcements</h2><p class="muted">Users see the 3 newest on their home page.</p><form class="stack"><textarea name="m" required maxlength="300" aria-label="Message" placeholder="Write a message"></textarea><button>Post</button></form>
+      ${notes.map(n => `<div class="item"><span>${esc(n.message)}</span><button class="soft mini" data-delete="${n.id}">Delete</button></div>`).join('')}</section>
+    <section class="glass stack"><h2>Users</h2><input type="search" id="search" placeholder="Search username" aria-label="Search users">
+      <div>${users.map(u => `<div class="item" data-name="${esc(String(u.username).toLowerCase())}"><span>${esc(u.username)} <span class="badge">${u.active ? 'Active' : 'Blocked'}</span></span><button class="soft mini" data-user="${u.id}" data-active="${u.active}">${u.active ? 'Block' : 'Unblock'}</button></div>`).join('')}</div></section>
+  </div></div>`;
+  const act = (selector, event, fn) => app.querySelectorAll(selector).forEach(el => el[event] = run(async () => { await fn(el); await panel(); }));
+  act('[data-feature]', 'onchange', async el => check(await db.from('features').update({ enabled: el.checked }).eq('name', el.dataset.feature)));
+  act('[data-delete]', 'onclick', async el => { if (confirm('Delete this announcement?')) check(await db.from('announcements').delete().eq('id', el.dataset.delete)); });
+  act('[data-user]', 'onclick', async el => { const block = el.dataset.active === 'true'; if (!block || confirm('Block this user?')) check(await db.rpc('admin_set_active', { p_id: el.dataset.user, p_active: !block })); });
+  app.querySelector('#search').oninput = e => app.querySelectorAll('[data-name]').forEach(row => row.style.display = row.dataset.name.includes(e.target.value.trim().toLowerCase()) ? '' : 'none');
+  app.querySelector('form').onsubmit = run(async e => {
+    check(await db.from('announcements').insert({ message: new FormData(e.target).get('m') }));
+    await panel();
+  });
+  app.querySelector('#out').onclick = run(async () => { await db.auth.signOut(); login(); });
+}
+if (!db) app.innerHTML = `<div class="glass narrow stack">${logo}<p>Add your Supabase URL and anon key to use the admin page.</p></div>`;
+else db.auth.getSession().then(({ data }) => data.session ? run(panel)() : login());
 }
 async function start() {
   try {
@@ -279,7 +690,8 @@ async function start() {
 }
 const recovering = location.hash.includes('type=recovery');
 auth.db?.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') setTimeout(newPassword); });
-if (!recovering) start();
+addEventListener('hashchange', () => location.reload());
+if (location.hash === '#admin') adminPage(); else if (!recovering) start();
 </script>
 </body>
 </html>
