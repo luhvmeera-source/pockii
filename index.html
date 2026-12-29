@@ -102,5 +102,48 @@ setInterval(()=>{if(!user||!D[HB])return;const n=new Date(),now=n.getHours()*60+
  const el=document.createElement("div");el.id="toast";el.textContent="✨ Skincare time: "+x.what;el.onclick=()=>el.remove();document.body.append(el);navigator.vibrate?.(300);try{if(Notification.permission==="granted")new Notification("POCKII",{body:el.textContent})}catch{}})},10000);
 const lock=()=>{if(user&&get("pin"+user.id))$("lock").classList.remove("hide")};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)lock()});
-db.auth.getSession().then(async({data})=>{user=data.session?.user;if(user){lock();await load()}else render()});
+db.auth.getSession().then(async({data})=>{user=data.session?.user;if(user){lock();await load()}else render()});/*pockii-notes-v1*/
+{
+let openNote=null;
+const timers={},q=s=>document.querySelector(s);
+const avatar=()=>D.av?`<img class="av" src="${esc(D.av)}" alt="">`:"";
+PAGES.Notes="📝";
+pages.Notes=()=>{
+ const list=D.notes||[],n=list.find(x=>x.id===openNote);
+ if(n)return card("Private note",`<button data-back="1">‹ All notes</button><br><br><input id="ntitle" placeholder="Title" value="${esc(n.title)}"><textarea id="nbody" rows="14" placeholder="Start typing...">${esc(n.body)}</textarea><div class="row"><small id="nstate">Saves as you type</small><button data-delnote="${n.id}">Delete note</button></div>`);
+ return card("My private notes",`<button class="p" data-newnote="1">+ New note</button>`+(list.map(x=>`<div class="row"><button data-note="${x.id}" style="flex:1;text-align:left">${esc(x.title||x.body.slice(0,30)||"Untitled")}<br><small>${new Date(x.updated_at).toLocaleDateString()}</small></button></div>`).join("")||"<p><small>No notes yet.</small></p>"));
+};
+const oldProfile=pages.Profile;
+pages.Profile=()=>{let h=oldProfile().replace('id="photo"','id="avatar"');if(D.av)h=h.replace(/<img class="av"[^>]*>/,"").replace('<p class="big">',avatar()+'<p class="big">');return h};
+const oldHome=pages.Dashboard;
+pages.Dashboard=()=>{const m=user.email||"",name=user.user_metadata?.username||(m.endsWith("@users.pockii.app")?m.split("@")[0]:profile.username);return oldHome().replace("Hi, "+esc(profile.username),"Hi, "+esc(name[0].toUpperCase()+name.slice(1)))};
+const oldRender=render;
+render=()=>{oldRender();const b=q('header [data-tab="Profile"]');if(user&&D.av&&b){b.innerHTML=avatar();b.firstChild.style.cssText="width:100%;height:100%"}};
+const oldLoad=load;
+load=async()=>{await oldLoad();
+ const[n,a]=await Promise.all([db.from("pockii_notes").select("*").order("updated_at",{ascending:false}),db.from("pockii_avatars").select("data").eq("user_id",user.id).maybeSingle()]);
+ if(n.error||a.error)return alert((n.error||a.error).message);
+ D.notes=n.data;D.av=a.data?.data;render()};
+const save=async n=>{clearTimeout(timers[n.id]);delete timers[n.id];
+ const{error}=await db.from("pockii_notes").update({title:n.title,body:n.body,updated_at:n.updated_at}).eq("id",n.id);
+ if(openNote===n.id&&q("#nstate"))q("#nstate").textContent=error?"Not saved: "+error.message:"Saved ✓"};
+const flush=()=>(D.notes||[]).filter(n=>timers[n.id]).forEach(save);
+document.addEventListener("input",e=>{if(e.target.id!=="ntitle"&&e.target.id!=="nbody")return;
+ const n=D.notes.find(x=>x.id===openNote);n.title=q("#ntitle").value;n.body=q("#nbody").value;n.updated_at=new Date().toISOString();
+ q("#nstate").textContent="Saving...";clearTimeout(timers[n.id]);timers[n.id]=setTimeout(()=>save(n),700)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.tab)flush();
+ if(d.note){openNote=d.note;render()}
+ if(d.back){flush();openNote=null;D.notes.sort((x,y)=>y.updated_at.localeCompare(x.updated_at));render()}
+ if(d.newnote){b.disabled=true;const{data,error}=await db.from("pockii_notes").insert({user_id:user.id}).select().single();if(error){b.disabled=false;return alert(error.message)}D.notes=[data,...(D.notes||[])];openNote=data.id;render()}
+ if(d.delnote&&confirm("Delete this note?")){clearTimeout(timers[d.delnote]);delete timers[d.delnote];const{error}=await db.from("pockii_notes").delete().eq("id",d.delnote);if(error)return alert(error.message);D.notes=D.notes.filter(x=>x.id!==d.delnote);openNote=null;render()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.id!=="avatar"||!t.files[0])return;
+ const i=new Image();
+ i.onerror=()=>alert("That photo type can’t be opened. Please choose a JPG or PNG.");
+ i.onload=async()=>{const c=document.createElement("canvas");c.width=c.height=160;const s=Math.min(i.width,i.height);c.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);
+  const data=c.toDataURL("image/jpeg",.8),{error}=await db.from("pockii_avatars").upsert({user_id:user.id,data});
+  if(error)return alert("Picture not saved: "+error.message);D.av=data;render()};
+ i.src=URL.createObjectURL(t.files[0])});
+}
 </script></body></html>
