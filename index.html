@@ -37,6 +37,8 @@ nav button{background:none;padding:10px}
 nav .ai{width:62px;height:62px;margin-top:-34px;background:linear-gradient(135deg,var(--violet),var(--candy));box-shadow:0 0 28px var(--violet)}
 dialog{border:0;border-radius:26px;padding:24px;width:min(360px,92%);margin:auto;color:var(--ink)}
 dialog::backdrop{background:rgba(53,37,79,.3)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.day{padding:8px 0;border-radius:10px;background:#fff}.day.on{background:var(--candy)}.day.due{outline:2px dashed #7B5CC4}
+.task{justify-content:space-between}
 </style>
 </head>
 <body>
@@ -162,34 +164,105 @@ function onboarding(p) {
       start();
     });
 }
-function dashboard(p, settings) {
-  const money = n => new Intl.NumberFormat('en', { style: 'currency', currency: p.currency || 'LKR', maximumFractionDigits: 0 }).format(n);
-  const cards = {
-    Money: `<h2>Money this month</h2><div class="big">${money(42500)}</div><p class="muted">Left of a ${money(100000)} budget</p><progress value="57.5" max="100" aria-label="Budget used"></progress>`,
-    Cycle: '<h2>Cycle</h2><div class="big">12 days</div><p class="muted">Until the next period. An estimate, not medical advice.</p>',
-    Tasks: `<h2>Today</h2>${['Plan the week','Pay the phone bill','Evening skincare'].map(t => `<label class="task"><input type="checkbox"><span>${t}</span></label>`).join('')}`,
-    'Self-care': '<h2>Water</h2><div class="big"><span id="cups">3</span> of 8 glasses</div><button id="water" class="soft">Add a glass</button>',
-    Goals: '<h2>New laptop fund</h2><progress value="40" max="100" aria-label="Goal progress"></progress><p class="muted">40% saved</p>'
+const today = () => new Date().toLocaleDateString('en-CA');
+let me, cfg, rows = [];
+const ok = ({ data, error }) => { if (error) throw error; return data; };
+const of = kind => rows.filter(r => r.kind === kind);
+const load = async () => { rows = ok(await auth.db.from('entries').select('*').order('day', { ascending: false }).order('id', { ascending: false }).limit(1000)); };
+const add = async (kind, data, day = today()) => ok(await auth.db.from('entries').insert({ kind, data, day }));
+const money = (n, c = me.currency || 'LKR') => `${c} ${Number(n).toLocaleString('en', { maximumFractionDigits: 2 })}`;
+function totals(period) {
+  const t = { Income: 0, Expense: 0, Savings: 0 };
+  of('money').filter(r => r.day.startsWith(period) && r.data.currency === (me.currency || 'LKR')).forEach(r => t[r.data.type] += Number(r.data.amount));
+  return t;
+}
+function nextPeriod() {
+  const starts = of('period').map(r => Date.parse(r.day)).sort((a, b) => b - a);
+  if (!starts.length) return null;
+  const gaps = starts.slice(1).map((s, i) => (starts[i] - s) / 864e5).filter(g => g >= 21 && g <= 45).slice(0, 6);
+  const length = gaps.length ? Math.round(gaps.reduce((a, b) => a + b) / gaps.length) : 28;
+  return new Date(starts[0] + length * 864e5).toISOString().slice(0, 10);
+}
+const water = () => of('water').filter(r => r.day === today()).length;
+const tasksToday = () => of('task').filter(r => r.day === today());
+const del = r => `<button class="soft" data-del="${r.id}" aria-label="Delete">✕</button>`;
+const tick = r => `<div class="task"><label class="task"><input type="checkbox" data-tick="${r.id}" ${r.data.done ? 'checked' : ''}><span>${esc(r.data.title)} <small class="muted">${r.day} ${esc(r.data.priority || '')}</small></span></label>${del(r)}</div>`;
+const none = '<p class="muted">Nothing added yet.</p>';
+const dateField = label => field(label, 'day', 'date', `required value="${today()}"`);
+const addForm = (id, body, label) => `<form class="stack glass" data-add="${id}">${body}<button>${label}</button></form>`;
+
+const views = {
+  Money() {
+    const t = totals(today().slice(0, 7));
+    return `<div class="glass"><h2>This month</h2><p>Income ${money(t.Income)}<br>Expenses ${money(t.Expense)}<br>Savings ${money(t.Savings)}</p><div class="big">${money(t.Income - t.Expense - t.Savings)}</div><p class="muted">Available</p></div>` +
+      addForm('money', select('Type', 'type', ['Expense', 'Income', 'Savings']) + field('Amount', 'amount', 'number', 'required min="0.01" step="0.01"') + field('What for?', 'title', 'text', 'required') + dateField('Date'), 'Add') +
+      `<div class="glass">${of('money').map(r => `<p>${r.day} · ${esc(r.data.title)} · ${esc(r.data.type)} ${money(r.data.amount, r.data.currency)} ${del(r)}</p>`).join('') || none}</div>`;
+  },
+  Cycle() {
+    const next = nextPeriod();
+    const month = today().slice(0, 7), days = new Date(month.slice(0, 4), month.slice(5), 0).getDate();
+    const marked = d => of('period').some(r => d >= r.day && d <= (r.data.end || r.day));
+    const cal = Array.from({ length: days }, (_, i) => { const d = `${month}-${String(i + 1).padStart(2, '0')}`; return `<span class="day ${marked(d) ? 'on' : d === next ? 'due' : ''}">${i + 1}</span>`; }).join('');
+    return `<div class="glass"><h2>${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h2><div class="cal">${cal}</div><p>${next ? `Next period around <b>${next}</b>` : 'Add your last period to see an estimate.'}</p><p class="muted">An estimate only, not medical advice or contraception guidance.</p></div>` +
+      addForm('period', dateField('Start date') + field('End date (optional)', 'end', 'date') + field('Symptoms, mood or notes', 'note'), 'Save period') +
+      `<div class="glass">${of('period').map(r => `<p>${r.day} to ${esc(r.data.end || '…')} ${esc(r.data.note)} ${del(r)}</p>`).join('') || none}</div>`;
+  },
+  'My Days'() {
+    return addForm('task', field('Task, appointment or birthday', 'title', 'text', 'required') + dateField('Date') + select('Priority', 'priority', ['Normal', 'High', 'Low']), 'Add') +
+      `<div class="glass">${of('task').slice().reverse().map(tick).join('') || none}</div>`;
+  },
+  Glow() {
+    return `<div class="glass"><h2>Water today</h2><div class="big">${water()} of 8</div><button data-water>Add a glass</button></div>` +
+      addForm('task', field('Add to today’s self-care', 'title', 'text', 'required') + `<input type="hidden" name="day" value="${today()}"><input type="hidden" name="priority" value="Self-care">`, 'Add') +
+      `<div class="glass">${tasksToday().filter(r => r.data.priority === 'Self-care').map(tick).join('') || none}</div>`;
+  },
+  Dreams() {
+    return addForm('dream', field('My goal', 'title', 'text', 'required') + field('Progress (%)', 'progress', 'number', 'required min="0" max="100" value="0"'), 'Add goal') +
+      `<div class="glass">${of('dream').map(r => `<p>${esc(r.data.title)} · ${Number(r.data.progress)}% ${del(r)}</p><progress max="100" value="${Number(r.data.progress)}"></progress>`).join('') || none}<p class="muted">To change progress, delete the goal and add it again.</p></div>`;
+  },
+  AI() {
+    return addForm('ask', field('Ask about your money, tasks or period', 'q', 'text', 'required placeholder="How much did I spend today?"'), 'Ask') + '<div class="glass" id="answer">I give simple answers from your own records.</div>';
+  }
+};
+function answer(q) {
+  q = q.toLowerCase();
+  if (/spen[dt]|expense/.test(q)) return `You spent ${money(totals(q.includes('month') ? today().slice(0, 7) : today()).Expense)} ${q.includes('month') ? 'this month' : 'today'}.`;
+  if (/sav/.test(q)) return `You saved ${money(totals(today().slice(0, 7)).Savings)} this month.`;
+  if (/period/.test(q)) return nextPeriod() ? `Estimated next period: ${nextPeriod()}.` : 'Add a period in Cycle first.';
+  if (/task|today/.test(q)) return tasksToday().filter(r => !r.data.done).map(r => r.data.title).join(', ') || 'No open tasks today.';
+  if (/water/.test(q)) return `${water()} of 8 glasses today.`;
+  return 'I can answer about spending, savings, tasks, water and your next period.';
+}
+const allowed = n => !cfg.off.includes(({ 'My Days': 'Tasks', Glow: 'Self-care', Dreams: 'Goals' })[n] || n);
+
+function dashboard(p, settings) { me = p; cfg = settings; show('Home'); }
+async function show(view) {
+  try { await load(); } catch (e) { app.textContent = 'Could not load your records: ' + e.message; return; }
+  const home = () => {
+    const t = totals(today().slice(0, 7));
+    const cards = { Money: ['Money', money(t.Income - t.Expense - t.Savings) + ' available'], Cycle: ['Cycle', nextPeriod() ? 'Next around ' + nextPeriod() : 'Add your period'], Tasks: ['My Days', tasksToday().filter(r => !r.data.done).length + ' open tasks today'], 'Self-care': ['Glow', water() + ' of 8 glasses'], Goals: ['Dreams', of('dream').length + ' goals'] };
+    return `<p>Hello, <b>${esc(me.full_name?.split(' ')[0] || 'there')}</b></p>${cfg.notes.map(n => `<p class="glass">${esc(n.message)}</p>`).join('')}<div class="grid">${(me.sections || SECTIONS).filter(s => !cfg.off.includes(s)).map(s => `<section class="glass stack"><h2>${cards[s][0]}</h2><p>${esc(cards[s][1])}</p><button data-go="${cards[s][0]}">Open</button></section>`).join('')}</div>`;
   };
-  const name = p.full_name?.split(' ')[0] || 'there';
-  page(`${logo}<h1>Hello, ${esc(name)}</h1><p class="muted">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p><p><span class="badge">Cards show demo data</span></p>
-  ${settings.notes.map(n => `<p class="glass" style="margin-top:12px">${esc(n.message)}</p>`).join('')}
-  <section class="glass" style="margin-top:16px"><h2>How do you feel?</h2><div class="chips">${['Calm','Happy','Tired','Low'].map(m => `<button class="soft mood">${m}</button>`).join('')}</div><p class="muted" id="mood"></p></section>
-  <div class="grid">${(p.sections || SECTIONS).filter(s => !settings.off.includes(s)).map(s => `<section class="glass">${cards[s]}</section>`).join('')}</div>
-  <nav class="glass">${['Home','Money','AI','My Days','More'].map(n => `<button data-nav="${n}" class="${n === 'AI' ? 'ai' : ''}">${n}</button>`).join('')}</nav><dialog></dialog>`);
-  app.querySelectorAll('.mood').forEach(b => b.onclick = () => app.querySelector('#mood').textContent = `Noted for now: ${b.textContent}`);
-  const water = app.querySelector('#water');
-  if (water) water.onclick = () => app.querySelector('#cups').textContent++;
-  const box = app.querySelector('dialog');
-  app.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => {
-    const n = b.dataset.nav;
-    if (n === 'Home') return scrollTo({ top: 0, behavior: 'smooth' });
-    box.innerHTML = `<form method="dialog" class="stack"><h2>${n}</h2>${n === 'More'
-      ? '<p class="muted">Cycle, Glow and Dreams arrive in Stage 3.</p><button type="button" id="edit" class="soft">Profile and settings</button><button type="button" id="out" class="soft">Log out</button>'
-      : '<p>This module is planned for a later stage.</p>'}<button>Close</button></form>`;
-    box.showModal();
-    if (n === 'More') { on('edit', () => onboarding(p)); on('out', async () => { await auth.logOut(); welcome(); }); }
+  const more = () => `<div class="glass stack">${['Cycle', 'Glow', 'Dreams'].filter(allowed).map(n => `<button data-go="${n}">${n}</button>`).join('')}<button class="soft" id="edit">Profile and settings</button><button class="soft" id="out">Log out</button></div>`;
+  app.innerHTML = `${logo}<div class="stack">${view === 'Home' ? home() : view === 'More' ? more() : `<h1>${view}</h1>` + views[view]()}<p class="error" role="alert"></p></div>
+  <nav class="glass">${['Home', 'Money', 'AI', 'My Days', 'More'].filter(n => n === 'Home' || n === 'More' || n === 'AI' || allowed(n)).map(n => `<button data-go="${n}" class="${n === 'AI' ? 'ai' : ''}">${n}</button>`).join('')}</nav>`;
+  const run = async fn => { try { await fn(); await show(view); } catch (e) { app.querySelector('.error').textContent = e.message; } };
+  const all = (s, fn) => app.querySelectorAll(s).forEach(fn);
+  all('[data-go]', b => b.onclick = () => show(b.dataset.go));
+  all('[data-del]', b => b.onclick = () => run(async () => ok(await auth.db.from('entries').delete().eq('id', b.dataset.del))));
+  all('[data-tick]', b => b.onchange = () => run(async () => ok(await auth.db.from('entries').update({ data: { ...rows.find(r => r.id == b.dataset.tick).data, done: b.checked } }).eq('id', b.dataset.tick))));
+  all('[data-water]', b => b.onclick = () => run(() => add('water', {})));
+  all('[data-add]', f => f.onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f)), kind = f.dataset.add;
+    if (kind === 'ask') return void (app.querySelector('#answer').textContent = answer(d.q));
+    const { day, ...data } = d;
+    if (data.end && data.end < day) return void (app.querySelector('.error').textContent = 'End date is before start date.');
+    if (kind === 'money') data.currency = me.currency || 'LKR';
+    f.querySelector('button').disabled = true;
+    run(() => add(kind, data, day || today()));
   });
+  if (view === 'More') { on('edit', () => onboarding(me)); on('out', async () => { await auth.logOut(); welcome(); }); }
 }
 function newPassword() {
   page(shell('Choose a new password', field('New password','password','password','required minlength="8"'), 'Save password'), async d => {
